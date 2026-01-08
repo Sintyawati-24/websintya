@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALWITA BOUQUET | Premium Flowers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-blue: #a2c2e1;
+            --deep-blue: #1e3a5f;
+            --rose-gold: #e5b3a3;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #1e3a5f 0%, #a2c2e1 100%);
+            color: white; min-height: 100vh; overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND KERLIP BINTANG --- */
+        #star-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d) infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+
+        /* --- NAVBAR RESPONSIVE --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-logo img { height: 45px; }
+        .nav-links button {
+            background: none; border: none; color: white; margin-left: 15px;
+            cursor: pointer; font-size: 0.8rem; transition: 0.3s;
+        }
+
+        /* --- PAGE MANAGER --- */
+        .page { display: none; padding: 40px 5%; animation: fadeIn 0.6s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CARDS & FORMS --- */
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-radius: 25px; padding: 30px; border: 1px solid rgba(255,255,255,0.2);
+            max-width: 450px; margin: 0 auto 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        input, textarea, select {
+            width: 100%; padding: 12px; margin: 8px 0; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white;
+            font-size: 0.9rem;
+        }
+        option { background: var(--deep-blue); }
+
+        .btn-main {
+            width: 100%; padding: 14px; border-radius: 12px; border: none;
+            background: linear-gradient(45deg, #e5b3a3, #d4a393);
+            color: #1e3a5f; font-weight: 700; cursor: pointer; transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem;
+        }
+        .btn-main:hover { transform: scale(1.03); box-shadow: 0 0 15px rgba(229,179,163,0.4); }
+
+        .btn-outline {
+            background: transparent; border: 1px solid var(--rose-gold); color: white;
+            margin-top: 10px; width: 100%; padding: 10px; border-radius: 12px; cursor: pointer; font-size: 0.8rem;
+        }
+
+        /* --- GRID KATALOG --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
+        .card-item {
+            background: var(--glass); padding: 15px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1); text-align: center;
+        }
+        .card-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 15px; }
+        .price { color: var(--rose-gold); font-weight: 600; margin: 5px 0; }
+
+        footer { text-align: center; padding: 40px; font-size: 0.7rem; opacity: 0.6; }
+
+        /* Media Query untuk HP */
+        @media (max-width: 480px) {
+            .nav-logo img { height: 35px; }
+            .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .page { padding: 30px 3%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="star-container"></div>
+
+    <nav>
+        <div class="nav-logo"><img src="logo.png" alt="Logo"></div>
+        <div class="nav-links">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('katalog')">Koleksi</button>
+            <button onclick="showPage('login-selection')">Masuk</button>
+        </div>
+    </nav>
+
+    <section id="home" class="page active">
+        <div style="text-align: center;">
+            <img src="logo.png" alt="Logo" style="width: 180px; animation: float 4s infinite;">
+            <h1 style="font-family: 'Playfair Display'; font-size: 2rem; margin: 10px 0;">Selamat Datang di Alwita Bouquet</h1>
+            <p style="font-size: 0.9rem;">Elegan. Indah. Terpercaya.</p><br>
+            <button class="btn-main" style="width: 200px;" onclick="showPage('katalog')">Pesan Sekarang</button>
+        </div>
+    </section>
+
+    <section id="login-selection" class="page">
+        <div class="glass-card">
+            <h2 style="font-family:'Playfair Display'; margin-bottom: 20px;">Selamat Datang</h2>
+            <button class="btn-main" onclick="showPage('login-pelanggan')">Login Pelanggan</button>
+            <div style="margin: 15px 0; opacity: 0.5;">Atau</div>
+            <button class="btn-outline" onclick="showPage('login-admin')">Akses Admin Toko</button>
+        </div>
+    </section>
+
+    <section id="login-admin" class="page">
+        <div class="glass-card">
+            <h2 style="color: var(--rose-gold);">Admin Login</h2>
+            <input type="password" id="adminKey" placeholder="Kode Passkey">
+            <button class="btn-main" onclick="checkAdmin()">Masuk</button>
+            <p style="margin-top:15px; font-size:0.7rem; cursor:pointer; text-decoration:underline;" onclick="forgotPass()">Lupa Passkey?</p>
+            <button class="btn-outline" style="border:none;" onclick="showPage('login-selection')">Kembali</button>
+        </div>
+    </section>
+
+    <section id="katalog" class="page">
+        <h2 style="text-align:center; margin-bottom:30px; font-family:'Playfair Display';">Katalog Buket</h2>
+        <div class="grid" id="katalog-container">
+            <div class="card-item" id="prod-1">
+                <img src="https://images.unsplash.com/photo-1591886944143-4a1820464f14?auto=format&fit=crop&w=300" alt="Bunga">
+                <h4>Blue Rose</h4>
+                <p class="price">Rp 150.000</p>
+                <button class="btn-main" style="padding:5px;" onclick="orderProduct('Blue Rose', 150000)">Pesan</button>
+                <button class="btn-outline admin-only" style="display:none; border-color:red; color:red;" onclick="deleteProduct('prod-1')">Hapus</button>
+            </div>
+            <div class="card-item" id="prod-2">
+                <img src="bunga 2.jpeg?" alt="Bunga">
+                <h4>Lily Soft</h4>
+                <p class="price">Rp 120.000</p>
+                <button class="btn-main" style="padding:5px;" onclick="orderProduct('Lily Soft', 120000)">Pesan</button>
+                <button class="btn-outline admin-only" style="display:none; border-color:red; color:red;" onclick="deleteProduct('prod-2')">Hapus</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="order-form" class="page">
+        <div class="glass-card">
+            <h2>Konfirmasi Pesanan</h2>
+            <p id="selected-product" style="margin-bottom:10px; color:var(--rose-gold);"></p>
+            <textarea id="custom-note" placeholder="Catatan Custom (Contoh: Tambah pita putih, ucapan: Happy Bday)"></textarea>
+            <select id="payment-method">
+                <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+            </select>
+            <button class="btn-main" onclick="processOrder()">Buat Pesanan</button>
+        </div>
+    </section>
+
+    <section id="track-order" class="page">
+        <div class="glass-card">
+            <h2 style="font-family:'Playfair Display';">Status Pesanan Anda</h2>
+            <div style="text-align:left; margin-top:20px; background:rgba(255,255,255,0.1); padding:15px; border-radius:15px;">
+                <p><strong>Produk:</strong> <span id="track-name">-</span></p>
+                <p><strong>Metode:</strong> <span id="track-pay">-</span></p>
+                <p><strong>Status:</strong> <span id="track-status" style="color:gold;">Menunggu Konfirmasi</span></p>
+            </div>
+            <p style="font-size:0.7rem; margin-top:15px;">Segera hubungi WhatsApp Admin untuk kirim alamat lengkap.</p>
+            <button class="btn-outline" onclick="showPage('home')">Kembali ke Home</button>
+        </div>
+    </section>
+
+    <section id="admin-dashboard" class="page">
+        <h2 style="text-align:center; font-family:'Playfair Display'; margin-bottom:20px;">Admin Dashboard</h2>
+        
+        <div class="glass-card" style="max-width:100%;">
+            <h3>+ Produk Baru</h3>
+            <input type="text" id="new-p-name" placeholder="Nama Bunga">
+            <input type="number" id="new-p-price" placeholder="Harga">
+            <button class="btn-main" onclick="addNewProduct()">Upload & Update Katalog</button>
+        </div>
+
+        <div class="glass-card" style="max-width:100%;">
+            <h3>Daftar Pesanan Masuk</h3>
+            <div id="admin-order-list" style="text-align:left; font-size:0.8rem;">
+                <div style="background:rgba(0,0,0,0.2); padding:10px; border-radius:10px; margin-top:10px;">
+                    <p><strong>#Order-99</strong> - Customer Baru</p>
+                    <p>Status: <select onchange="alert('Status diperbarui!')" style="width:auto; padding:2px;">
+                        <option>Dibuat</option>
+                        <option>Dikirim</option>
+                        <option>Diterima</option>
+                    </select></p>
+                </div>
+            </div>
+        </div>
+        <center><button class="btn-outline" style="width:150px; border:none;" onclick="logoutAdmin()">Log Out</button></center>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ALWITA BOUQUET.</p>
+    </footer>
+
+    <script>
+        // --- ANIMASI BINTANG ---
+        const container = document.getElementById('star-container');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size; star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--d', Math.random() * 3 + 2 + 's');
+            container.appendChild(star);
+        }
+
+        // --- NAVIGASI ---
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // --- LOGIKA ADMIN ---
+        function checkAdmin() {
+            const pass = document.getElementById('adminKey').value;
+            if(pass === "123") {
+                alert("Welcome Back, Alwita!");
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'block');
+                showPage('admin-dashboard');
+            } else {
+                alert("Passkey Salah!");
+            }
+        }
+
+        function forgotPass() {
+            alert("Hint: Passkey adalah angka urut 1 sampai 3");
+        }
+
+        function logoutAdmin() {
+            document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+            showPage('home');
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Hapus produk ini dari katalog?")) {
+                document.getElementById(id).remove();
+            }
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('new-p-name').value;
+            const price = document.getElementById('new-p-price').value;
+            if(!name || !price) return alert("Isi data lengkap!");
+
+            const id = 'prod-' + Date.now();
+            const html = `
+                <div class="card-item" id="${id}">
+                    <img src="bunga 2.jpeg" alt="Bunga">
+                    <h4>${name}</h4>
+                    <p class="price">Rp ${parseInt(price).toLocaleString()}</p>
+                    <button class="btn-main" style="padding:5px;" onclick="orderProduct('${name}', ${price})">Pesan</button>
+                    <button class="btn-outline admin-only" style="border-color:red; color:red;" onclick="deleteProduct('${id}')">Hapus</button>
+                </div>
+            `;
+            document.getElementById('katalog-container').insertAdjacentHTML('beforeend', html);
+            alert("Produk Berhasil Ditambahkan!");
+            showPage('katalog');
+        }
+
+        // --- LOGIKA PELANGGAN ---
+        let currentOrder = {};
+
+        function orderProduct(name, price) {
+            currentOrder = { name, price };
+            document.getElementById('selected-product').innerText = name + " - Rp " + price.toLocaleString();
+            showPage('order-form');
+        }
+
+        function processOrder() {
+            const note = document.getElementById('custom-note').value;
+            const pay = document.getElementById('payment-method').value;
+            
+            // Simpan ke Tampilan Lacak
+            document.getElementById('track-name').innerText = currentOrder.name;
+            document.getElementById('track-pay').innerText = pay;
+            document.getElementById('track-status').innerText = "Dibuat (Sedang Dirangkai)";
+            
+            alert("Pesanan Berhasil Dibuat!");
+            showPage('track-order');
+        }
+
+        // Support fungsi float animation
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
